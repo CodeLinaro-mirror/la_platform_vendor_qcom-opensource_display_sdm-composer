@@ -27,6 +27,12 @@
  * IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
+/*
+ * Changes from Qualcomm Technologies, Inc. are provided under the following license:
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
+
 #ifndef __SDM_COMP_DISPLAY_BUILTIN_H__
 #define __SDM_COMP_DISPLAY_BUILTIN_H__
 
@@ -49,7 +55,7 @@ class SDMCompDisplayBuiltIn : public DisplayEventHandler {
   virtual ~SDMCompDisplayBuiltIn() { }
 
   virtual DisplayError VSync(const DisplayEventVSync &vsync) { return kErrorNone; }
-  virtual DisplayError Refresh() { return kErrorNone; }
+  virtual DisplayError Refresh(RefreshType type) { return kErrorNone; }
   virtual DisplayError CECMessage(char *message) { return kErrorNone; }
   virtual DisplayError HistogramEvent(int source_fd, uint32_t blob_id) { return kErrorNone; }
   virtual DisplayError HandleEvent(DisplayEvent event);
